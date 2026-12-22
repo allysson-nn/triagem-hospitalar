@@ -20,10 +20,14 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: |
+          dotnet restore TriagemHospitalar.Core/TriagemHospitalar.Core.csproj
+          dotnet restore TriagemHospitalar.Core.Tests/TriagemHospitalar.Core.Tests.csproj
 
       - name: Build solution
-        run: dotnet build --no-restore --configuration Release
+        run: |
+          dotnet build TriagemHospitalar.Core/TriagemHospitalar.Core.csproj --no-restore --configuration Release
+          dotnet build TriagemHospitalar.Core.Tests/TriagemHospitalar.Core.Tests.csproj --no-restore --configuration Release
 
       - name: Run tests
-        run: dotnet test --no-build --configuration Release --verbosity normal
+        run: dotnet test TriagemHospitalar.Core.Tests/TriagemHospitalar.Core.Tests.csproj --no-build --configuration Release --verbosity normal
